@@ -7,3 +7,43 @@ Recommended cable: [Grove turn 4pin DuPont line mother(Amazon JP)](https://amzn.
 | 115200    | 8         | 1         | none   | none         |
 
 
+### Enter U-boot command console
+
+```shell
+screen /dev/tty.usbserial-0001 115200
+```
+
+Power on the device, an once Hit any key to stop autoboot is visible hit Enter key
+
+## Install openwrt
+
+### Set device and TFTP server IP addresses
+```shell
+setenv ipaddr 192.168.1.11 # set the desired device IP address
+setenv serverip 192.168.1.2 # set the desired TFTP server IP address
+```
+
+
+### Load the initramfs image via TFTP
+
+``` shell
+tftpboot 0x84000000 openwrt-ipq40xx-generic-edgecore_ecw5211-initramfs-uImage.itb # load Initramfs image
+bootm # run the image from RAM
+```
+
+
+### Install to squashfs
+
+```bash
+scp --O openwrt-ipq40xx-generic-edgecore_ecw5211-squashfs-sysupgrade.bin root@192.168.1.1:/tmp
+sysupgrade -n openwrt-ipq40xx-generic-edgecore_ecw5211-squashfs-sysupgrade.bin
+```
+
+
+Change `bootargs` and `bootcmd`
+
+```shell
+setenv bootargs 'ubi.mtd=rootfs'
+setenv bootcmd 'bootipq'
+saveenv
+```
