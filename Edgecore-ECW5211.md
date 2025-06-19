@@ -1,10 +1,15 @@
 ## UART access
 
+ECW5211 has been embedded UART pins by Grove 4 pins on the PCB.
+
 Recommended cable: [Grove turn 4pin - DuPont line mother cable (Amazon JP)](https://amzn.to/4l7Ooba)
 
 | Baud rate | Data Bits | Stop Bits | Parity | Flow Control |
 |---------|-----------|-----------|--------|--------------|
 | 115200    | 8         | 1         | none   | none         |
+
+> [!WARNING]
+> DON'T PUT 5V
 
 
 ### Enter U-boot command console
