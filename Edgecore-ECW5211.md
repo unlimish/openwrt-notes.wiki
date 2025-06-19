@@ -47,3 +47,6 @@ setenv bootargs 'ubi.mtd=rootfs'
 setenv bootcmd 'bootipq'
 saveenv
 ```
+
+## ref
+- [Edgecore ECW5211 L T - sartura/replica](https://github.com/sartura/replica/wiki/Edgecore-ECW5211-L-T)
