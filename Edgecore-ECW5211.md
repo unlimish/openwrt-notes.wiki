@@ -9,7 +9,7 @@ Recommended cable: [Grove turn 4pin - DuPont line mother cable (Amazon JP)](http
 | 115200    | 8         | 1         | none   | none         |
 
 > [!WARNING]
-> DON'T PUT 5V
+> DON'T PUT 5V! It will be damaged to the device.
 
 
 ### Enter U-boot command console
